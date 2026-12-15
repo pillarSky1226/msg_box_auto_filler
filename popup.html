@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mail Merge Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="28" height="28">
+      <div>
+        <h1>Mail Merge Filler</h1>
+        <span class="ver" id="ver"></span>
+      </div>
+    </div>
+    <span class="pill" id="provider">—</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1 · Contacts <small>name, email</small></h2>
+      <label class="file" for="contactsFile">
+        <span id="contactsName">Choose .xls / .xlsx / .csv</span>
+        <b id="contactsCount"></b>
+      </label>
+      <input type="file" id="contactsFile" accept=".xls,.xlsx,.csv,.txt" hidden>
+    </section>
+
+    <section class="card">
+      <h2>2 · Messages <small>title, description</small></h2>
+      <label class="file" for="messagesFile">
+        <span id="messagesName">Choose .xls / .xlsx / .csv</span>
+        <b id="messagesCount"></b>
+      </label>
+      <input type="file" id="messagesFile" accept=".xls,.xlsx,.csv,.txt" hidden>
+    </section>
+
+    <section class="card next" id="nextCard">
+      <h2>Next message <span id="progress"></span></h2>
+      <dl>
+        <dt>To</dt><dd id="nTo">—</dd>
+        <dt>Subject</dt><dd id="nSubject">—</dd>
+        <dt>Body</dt><dd id="nBody">—</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Automation</h2>
+      <label class="opt"><input type="checkbox" id="autoSend"> Auto-send after filling, then open a new message</label>
+      <label class="opt sub"><input type="checkbox" id="repeat"> Keep going through all remaining contacts</label>
+      <label class="opt sub">Delay between messages
+        <input type="number" id="delay" min="5" max="600" value="20"> sec</label>
+    </section>
+
+    <button id="submit" class="primary" disabled>Submit</button>
+    <button id="stop" class="stop" hidden>■ Stop</button>
+    <div id="status" class="status" role="status"></div>
+
+    <section class="card" id="logCard" hidden>
+      <h2>Sent messages <span id="logCount"></span></h2>
+      <div id="doneBanner" class="done" hidden></div>
+      <ol id="logList" class="log"></ol>
+      <button id="dl" class="ghost wide">⬇ Download log (.csv)</button>
+    </section>
+
+    <div class="row">
+      <button id="prev" class="ghost" title="Go back one contact">◀ Prev</button>
+      <button id="skip" class="ghost" title="Skip this contact">Skip ▶</button>
+      <button id="reset" class="ghost" title="Start again from the first contact">Restart</button>
+      <button id="clear" class="ghost danger" title="Remove both files from the extension">Clear</button>
+    </div>
+
+    <p class="hint">Open a <b>New message</b> window and press <b>Submit</b>. With auto-send off you review and press <b>Send</b> yourself; with it on, the extension sends and opens the next window for you.</p>
+  </main>
+
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
